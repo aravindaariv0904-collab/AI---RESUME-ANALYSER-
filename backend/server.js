@@ -65,6 +65,6 @@ mongoose.connection.on('connected', () => console.log('Mongoose connected to Mon
 mongoose.connection.on('error', (err) => console.error('Mongoose connection error:', err));
 mongoose.connection.on('disconnected', () => console.log('Mongoose disconnected'));
 
-app.listen(PORT, () => {
+app.listen(PORT, '127.0.0.1', () => {
   console.log(`Backend server running on http://localhost:${PORT}`);
 });

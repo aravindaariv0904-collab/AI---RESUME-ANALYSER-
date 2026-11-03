@@ -1,33 +1,26 @@
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://aravind-aariv-airesumeanalyser.netlify.app)
-
-# 🤖 AI Resume Analyzer & ATS Optimization Engine
+# AI Resume Analyzer & ATS Optimization Engine
 
 [![CI Status](https://github.com/aravindaariv0904-collab/AI---RESUME-ANALYSER-/actions/workflows/ci.yml/badge.svg)](https://github.com/aravindaariv0904-collab/AI---RESUME-ANALYSER-/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Java](https://img.shields.io/badge/Java-21%20LTS-ED8B00?style=flat&logo=openjdk)](https://openjdk.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react)](https://react.dev/)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=flat&logo=tailwind-css)](https://tailwindcss.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=flat&logo=mongodb)](https://www.mongodb.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs)](https://nodejs.org/)
 
-An intelligent, multi-service ATS (Applicant Tracking System) simulation and optimization suite. This application parses PDF/text resumes, extracts candidate capabilities, matches them semantic-by-semantic against target job descriptions using **Google Gemini** or a local TF-IDF cosine-similarity fallback, and returns interactive, recruiter-grade analysis dashboards.
+An intelligent, multi-tier ATS (Applicant Tracking System) simulation and resume optimization platform. The system parses PDF and text resumes, extracts technical skills and domain proficiencies, compares them against target job descriptions using **Google Gemini** or a local Scikit-Learn TF-IDF cosine-similarity fallback, and delivers recruiter-grade analytics dashboards.
 
 ---
 
-## 📖 Table of Contents
-- [Problem Statement](#-problem-statement)
+## 📋 Table of Contents
 - [System Architecture](#-system-architecture)
 - [Key Features](#-key-features)
 - [Tech Stack](#-tech-stack)
-- [Folder Structure](#-folder-structure)
-- [Installation & Setup](#-installation--setup)
+- [Project Structure](#-project-structure)
+- [Quick Start](#-quick-start)
+- [Testing & Quality Assurance](#-testing--quality-assurance)
 - [API Documentation](#-api-documentation)
-- [Roadmap](#-roadmap)
 - [License](#-license)
-
----
-
-## ⚠️ Problem Statement
-Modern recruiting uses automated ATS software to screen thousands of resumes. Many qualified candidates are rejected due to formatting issues, missing keywords, or poor alignment with the role's semantic context. This project solves that problem by giving job seekers a recruiter-grade evaluation of their resume, showing exactly what is missing and how to optimize it for search engines and AI evaluators.
 
 ---
 
@@ -35,126 +28,129 @@ Modern recruiting uses automated ATS software to screen thousands of resumes. Ma
 
 ```mermaid
 graph TD
-    Client[React Frontend] -->|PDF / Text + Target Role| Gateway[Express Backend]
-    Gateway -->|Forward file & role| AIService[FastAPI NLP Service]
-    AIService -->|Verify API Keys| LLM[Google Gemini API]
-    AIService -->|Local Fallback| TFIDF[TF-IDF & Cosine Similarity]
-    Gateway -->|Store result| DB[(MongoDB)]
-    Gateway -->|Return Analysis JSON| Client
+    Client[React Frontend - :5173] -->|PDF / Text + Target Role| Gateway[Express Backend - :5000]
+    Gateway -->|Forward file & role| AIService[Python FastAPI NLP Service - :8000]
+    AIService -->|Verify API Keys| LLM[Google Gemini 2.5 Flash API]
+    AIService -.->|Offline / Fallback| LocalNLP[Scikit-Learn TF-IDF Engine]
+    Gateway -->|Store History| DB[(MongoDB)]
+    JavaDesktop[Java Native Desktop App] -->|Direct Parsing + SQLite| LocalEngine[Java Engine]
 ```
 
 ---
 
 ## ✨ Key Features
-- **Intelligent Resume Parsing**: Securely extracts text from PDF and DOCX documents.
-- **Dual NLP Engine**:
-  - **Primary**: Structured LLM extraction using Google Gemini API to identify strengths, weaknesses, and experience gaps.
-  - **Fallback**: Local Scikit-learn TF-IDF matching and Cosine Similarity calculation.
-- **Recruiter Cockpit Dashboard**: Shows ATS score, matches found, missing keywords, next-step recommendations, and personalized project ideas.
-- **Analysis History**: Saves past analyses to MongoDB for tracking career growth over time.
-- **Glassmorphic UI**: High-fidelity dark mode with interactive score dials, progress bars, and animations.
+
+1. **Dual Run Modes:**
+   - **Modern Full-Stack Web App:** React UI with dark-mode theming, animations, and interactive skill gap badges.
+   - **Native Java Desktop Pro App:** Zero-config JavaFX interface backed by SQLite and Apache PDFBox.
+2. **AI-Powered Evaluation:**
+   - Semantic skill extraction powered by Google Gemini 2.5 Flash.
+   - High-performance offline fallback powered by Scikit-Learn TF-IDF & Cosine Similarity.
+3. **Actionable ATS Feedback:**
+   - Real-time score from 0 to 100 based on target job profiles.
+   - Missing skills, strengths, and weaknesses breakdown.
+   - Personalized project suggestions and hackathon recommendations.
+4. **Automated Testing Suite:**
+   - Java JUnit 5 unit tests.
+   - Python Pytest test client suite.
+   - Node.js Jest and Supertest suite.
+   - Full-stack Google Chrome End-to-End browser automated testing via Puppeteer.
 
 ---
 
-## 🛠️ Tech Stack
-- **Frontend**: React 19, Vite, Tailwind CSS v4, Lucide Icons, Framer Motion
-- **Backend Gateway**: Node.js, Express, Mongoose, JWT (JSON Web Tokens), Multer
-- **AI / NLP Service**: FastAPI, Uvicorn, Pydantic, Scikit-learn, PyPDF2, Google Generative AI SDK
-- **Database**: MongoDB (Atlas in production, In-Memory server for local testing)
+## 💻 Tech Stack
+
+| Tier | Technologies |
+|---|---|
+| **Core Java Engine** | Java 21 LTS, Apache PDFBox, Google Gson, JavaFX, SQLite JDBC, JUnit 5 |
+| **Python AI Microservice** | Python 3.11+, FastAPI, Uvicorn, Google GenAI SDK, PyPDF2, Scikit-Learn, Pytest |
+| **Backend API Gateway** | Node.js, Express, Mongoose, JWT Authentication, Multer, Jest, Supertest |
+| **Web Frontend** | React 19, Vite, Tailwind CSS v4, Lucide Icons, Framer Motion |
+| **Testing & CI/CD** | Puppeteer Core, GitHub Actions CI Pipeline |
 
 ---
 
-## 📁 Folder Structure
-```
+## 📁 Project Structure
+
+```text
 AI---RESUME-ANALYSER-/
-├── .github/workflows/    # CI config files
-│   └── ci.yml
-├── docs/                 # Detailed architecture & API documentation
-│   ├── architecture.md
-│   ├── api.md
-│   └── roadmap.md
-├── ai-service/           # FastAPI NLP microservice (Python)
+├── .github/workflows/ci.yml       # GitHub Actions automated test & build pipeline
+├── src/main/java/                 # Java Native core engine & desktop GUI
+├── src/test/java/                 # JUnit 5 test suite
+├── ai-service/                    # Python FastAPI AI service with Gemini & TF-IDF
+│   ├── tests/                     # Pytest suite
 │   ├── main.py
-│   ├── requirements.txt
-│   └── tests/
-├── backend/              # Express API server (Node.js)
-│   ├── server.js
-│   ├── models/
+│   └── requirements.txt
+├── backend/                       # Node.js Express REST API & Auth service
 │   ├── routes/
-│   └── tests/
-└── website/              # Client Dashboard (React + Vite)
-    ├── src/
-    ├── package.json
-    └── netlify.toml
+│   ├── models/
+│   └── tests/                     # Jest & Supertest test suite
+├── website/                       # React + Vite + Tailwind frontend
+│   └── src/
+├── browser_test.cjs               # Headless Chrome automated E2E browser test
+├── pom.xml                        # Maven configuration for Java engine
+└── run.bat                        # Unified one-click Windows launcher
 ```
 
 ---
 
-## 🚀 Installation & Setup
+## 🚀 Quick Start
 
-### Prerequisites
-- Python 3.10+
-- Node.js 18+
-- Google Gemini API Key (Optional but highly recommended)
+### Option 1: One-Click Launcher (Windows)
+Double-click `run.bat` in the root folder, or execute:
+```bat
+.\run.bat
+```
+Select **[1]** for the Web Application (starts AI Service, Backend, and Frontend automatically), or **[2]** for the Java Desktop application.
 
-### 1. Start AI NLP Service
+### Option 2: Running Services Manually
+
+#### 1. Python AI Service
 ```bash
 cd ai-service
 pip install -r requirements.txt
-export GEMINI_API_KEY="your_api_key"  # On Windows: set GEMINI_API_KEY="your_api_key"
-python main.py
+uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 ```
-FastAPI server runs on `http://localhost:8000`.
 
-### 2. Start Backend Gateway
+#### 2. Backend Gateway
 ```bash
 cd backend
 npm install
 npm run dev
 ```
-Express server runs on `http://localhost:5000`. Set `MONGODB_URI` and `JWT_SECRET` in `.env` if deploying to production.
 
-### 3. Launch Frontend Client
+#### 3. React Frontend
 ```bash
 cd website
 npm install
 npm run dev
 ```
-Vite dev server runs on `http://localhost:5173`.
+Open **http://localhost:5173** in your browser.
 
 ---
 
-## 🔌 API Documentation
+## 🧪 Testing & Quality Assurance
 
-### NLP Service (`/analyze` - POST)
-Accepts multipart form-data:
-- `file`: PDF file containing resume.
-- `target_role`: String target role (e.g. "Software Engineer").
+To execute all test suites locally:
 
-Returns:
-```json
-{
-  "score": 85,
-  "skills": ["Python", "React", "Node.js"],
-  "missingSkills": ["Docker", "Kubernetes"],
-  "skillsToLearn": ["Docker"],
-  "projectSuggestions": ["Build a containerized microservice using Docker."],
-  "hackathonsAndInternships": ["Apply for DevOps internships on LinkedIn."],
-  "strengths": ["Excellent React and frontend core skills."],
-  "weaknesses": ["No containerization skills detected."],
-  "summary": "Your resume shows strong React alignment but lacks deployment/devops skills.",
-  "experienceEvaluation": "Excellent work history. Consider adding quantified metrics to bullet points."
-}
+```bash
+# 1. Java Unit Tests
+mvn test
+
+# 2. Python AI Service Tests
+cd ai-service && pytest tests/
+
+# 3. Node.js Backend Tests
+cd backend && npm test
+
+# 4. React Production Build
+cd website && npm run build
+
+# 5. Full Browser End-to-End Automated Testing
+node browser_test.cjs
 ```
 
 ---
 
-## 🗺️ Roadmap
-- [ ] Parse DOCX directly on FastAPI server using `python-docx`.
-- [ ] Add resume optimizer suggestions showing exactly where to insert missing keywords.
-- [ ] Integrate with external job boards to pull live roles matching the resume's skills profile.
-
----
-
 ## 📄 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Distributed under the MIT License. See [LICENSE](LICENSE) for more information.

@@ -8,4 +8,28 @@ uploads/*
 !uploads/.gitignore
 __pycache__/
 *.pyc
-\n.netlify/\n
+.netlify/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+
+# Maven local installation
+.maven/
+
+# SQLite database
+*.db
+
+# VS Code
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+
+sample_test_resume.pdf
+test_artifacts/
+

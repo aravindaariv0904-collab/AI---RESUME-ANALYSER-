@@ -32,15 +32,13 @@ export default function Dashboard() {
       const token = localStorage.getItem('token');
       const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
       const res = await axios.post(`${API_URL}/api/resume/analyze`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-          'x-auth-token': token
-        }
+        headers: { 'x-auth-token': token }
       });
       setResult(res.data);
     } catch (err) {
       console.error(err);
-      alert('Error analyzing resume');
+      const message = err.response?.data?.error || err.response?.data?.msg || err.message;
+      alert(`Error analyzing resume: ${message}`);
     } finally {
       setLoading(false);
     }
