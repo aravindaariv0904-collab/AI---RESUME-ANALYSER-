@@ -13,7 +13,7 @@ if sys.stdout.encoding != 'utf-8':
 
 from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
-import PyPDF2
+import pypdf
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import uvicorn
@@ -69,7 +69,7 @@ class ResumeAnalysisSchema(BaseModel):
 
 def extract_text_from_pdf(file_bytes):
     try:
-        pdf_reader = PyPDF2.PdfReader(io.BytesIO(file_bytes))
+        pdf_reader = pypdf.PdfReader(io.BytesIO(file_bytes))
         text = " ".join(page.extract_text() for page in pdf_reader.pages if page.extract_text())
         return text
     except Exception as e:
