@@ -63,7 +63,7 @@ graph TD
 | Tier | Technologies |
 |---|---|
 | **Core Java Engine** | Java 21 LTS, Apache PDFBox, Google Gson, JavaFX, SQLite JDBC, JUnit 5 |
-| **Python AI Microservice** | Python 3.11+, FastAPI, Uvicorn, Google GenAI SDK, PyPDF2, Scikit-Learn, Pytest |
+| **Python AI Microservice** | Python 3.11+, FastAPI, Uvicorn, Google GenAI SDK, pypdf, Scikit-Learn, Pytest |
 | **Backend API Gateway** | Node.js, Express, Mongoose, JWT Authentication, Multer, Jest, Supertest |
 | **Web Frontend** | React 19, Vite, Tailwind CSS v4, Lucide Icons, Framer Motion |
 | **Testing & CI/CD** | Puppeteer Core, GitHub Actions CI Pipeline |

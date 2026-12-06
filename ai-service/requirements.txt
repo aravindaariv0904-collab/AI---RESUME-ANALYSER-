@@ -2,7 +2,7 @@ fastapi
 uvicorn
 python-multipart
 pydantic
-PyPDF2
+pypdf>=3.9.0
 scikit-learn
 nltk
 google-generativeai
